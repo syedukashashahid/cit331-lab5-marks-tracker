@@ -32,3 +32,11 @@ creates a copy, so sorting does not affect the original data.
 
 ## Validation
 The ^ and $ anchors ensure that the entire course code matches the required pattern; without ^, a valid course code at the end of a longer string can still be accepted.
+
+## Storage and security
+
+1. The hostile record did not appear because the application validates stored records when loading data and rejects invalid records.
+
+2. The two defences are validating data on load and using textContent to display user data safely instead of treating it as HTML.
+
+3. Client-side validation alone is never enough because users can bypass browser checks and manipulate stored data. The server must also validate data.
