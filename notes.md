@@ -23,3 +23,9 @@ the error name produced by JSON.parse for single-quoted text is "SyntaxError: Un
 
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
 localStorage can only store strings, so if you want to store objects or arrays, you need to convert them to a string format. JSON.stringify converts a JavaScript object or array into a JSON string, which can then be stored in localStorage. When you retrieve the data from localStorage, you can use JSON.parse to convert the JSON string back into a JavaScript object or array. This allows you to effectively store and retrieve complex data structures in localStorage.
+
+## Sorting
+
+Sorting the original records array changes the actual data because
+the sort() method modifies the original array. Using [...records]
+creates a copy, so sorting does not affect the original data.
