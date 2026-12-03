@@ -1,0 +1,25 @@
+## Predictions (Task 1)
+ 
+| Line | My prediction | Actual |
+|------|---------------|--------|
+| C1 | 100 | 101 |
+| C2 | 99 | 102 |
+| C3 | 5 | 1 |
+| C4 | true | true |
+| C5 | false | false |
+| Order of D1 to D5 | ... | ... |
+
+## Objects and JSON (Task 2)
+1. G2 and G3 look similar. Why did only G3 change the original object?
+because g3 is not the same copy it is a reference to the original object, so when you change g3, it changes the original object as well. G2 is a copy of the original object, so changing it does not affect the original.
+
+2. Why is F2 undefined, and how would you fix it?
+becaue an arroe function does not have its own 'this' context, so it cannot access the 'this' of the object it is defined in. To fix it, you can use a regular function instead of an arrow function.
+3. When is ?? better than || ?
+?? is better than || when you want to check for null or undefined values specifically, rather than falsy values in general. The || operator will return the right-hand side if the left-hand side is any falsy value (like 0, "", false, null, undefined), while ?? will only return the right-hand side if the left-hand side is null or undefined.
+
+4. Which error name did JSON.parse produce for single-quoted text?
+the error name produced by JSON.parse for single-quoted text is "SyntaxError: Unexpected token ' in JSON at position 0". This is because JSON requires double quotes for strings, and single quotes are not valid in JSON syntax.
+
+5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
+localStorage can only store strings, so if you want to store objects or arrays, you need to convert them to a string format. JSON.stringify converts a JavaScript object or array into a JSON string, which can then be stored in localStorage. When you retrieve the data from localStorage, you can use JSON.parse to convert the JSON string back into a JavaScript object or array. This allows you to effectively store and retrieve complex data structures in localStorage.
