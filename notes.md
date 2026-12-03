@@ -29,3 +29,6 @@ localStorage can only store strings, so if you want to store objects or arrays, 
 Sorting the original records array changes the actual data because
 the sort() method modifies the original array. Using [...records]
 creates a copy, so sorting does not affect the original data.
+
+## Validation
+The ^ and $ anchors ensure that the entire course code matches the required pattern; without ^, a valid course code at the end of a longer string can still be accepted.
