@@ -49,3 +49,6 @@ The ^ and $ anchors ensure that the entire course code matches the required patt
 | 2 | Numbers were sorted in the wrong order. | The default `sort()` method compares numbers as strings. | Added `(a, b) => a - b` for numeric sorting. |
 | 3 | `isPass(50)` returned `false` instead of `true`. | The condition used `>` instead of `>=`. | Changed the condition to `percentage >= 50`. |
 | 4 | `total([1, 2, 3])` returned an incorrect result. | The loop used `<=` and accessed an index outside the array. | Changed `i <= numbers.length` to `i < numbers.length`. |
+| 5 | `average([])` caused an error instead of returning `0`. | The `reduce()` method had no initial value and the empty array was not handled. | Added an empty-array check and an initial value of `0`. |
+| 6 | `removeId()` returned incorrect records. | The filter callback used assignment (`=`) instead of comparison. | Used `item.id !== id` to remove the matching record. |
+| 7 | `cheapNames()` returned `undefined` instead of an array. | The `forEach()` method does not return a new array. | Used `map()` to return an array of names. |
