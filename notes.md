@@ -40,3 +40,12 @@ The ^ and $ anchors ensure that the entire course code matches the required patt
 2. The two defences are validating data on load and using textContent to display user data safely instead of treating it as HTML.
 
 3. Client-side validation alone is never enough because users can bypass browser checks and manipulate stored data. The server must also validate data.
+
+## Bug log (Task 7)
+
+| # | Symptom (What I Saw) | Cause | Fix |
+|---|---|---|---|
+| 1 | `double(4)` returned `undefined` instead of `8`. | The arrow function did not return the multiplication result. | Added `return` to return `n * 2`. |
+| 2 | Numbers were sorted in the wrong order. | The default `sort()` method compares numbers as strings. | Added `(a, b) => a - b` for numeric sorting. |
+| 3 | `isPass(50)` returned `false` instead of `true`. | The condition used `>` instead of `>=`. | Changed the condition to `percentage >= 50`. |
+| 4 | `total([1, 2, 3])` returned an incorrect result. | The loop used `<=` and accessed an index outside the array. | Changed `i <= numbers.length` to `i < numbers.length`. |
