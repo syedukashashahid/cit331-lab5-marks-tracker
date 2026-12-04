@@ -52,3 +52,6 @@ The ^ and $ anchors ensure that the entire course code matches the required patt
 | 5 | `average([])` caused an error instead of returning `0`. | The `reduce()` method had no initial value and the empty array was not handled. | Added an empty-array check and an initial value of `0`. |
 | 6 | `removeId()` returned incorrect records. | The filter callback used assignment (`=`) instead of comparison. | Used `item.id !== id` to remove the matching record. |
 | 7 | `cheapNames()` returned `undefined` instead of an array. | The `forEach()` method does not return a new array. | Used `map()` to return an array of names. |
+| 8 | The original record was also changed. | The copy variable referenced the original object. | Used `{ ...record }` to create a separate object copy. |
+| 9 | Invalid JSON caused an error. | `JSON.parse()` was not protected against invalid JSON. | Added `try/catch` to handle errors and return an empty array. |
+| 10 | `CIT3315` was accepted as a valid course code. | The regular expression did not check the beginning and end of the complete string. | Added `^` and `$` anchors to validate the entire course code. |
