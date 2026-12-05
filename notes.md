@@ -1,5 +1,5 @@
 ## Predictions (Task 1)
- 
+
 | Line | My prediction | Actual |
 |------|---------------|--------|
 | C1 | 100 | 101 |
@@ -7,7 +7,21 @@
 | C3 | 5 | 1 |
 | C4 | true | true |
 | C5 | false | false |
-| Order of D1 to D5 | ... | ... |
+| Order of D1 to D5 | D1, D2, D3, D4, D5 | D1, D2, D3, D5, D4 |
+
+other() started at 1 because every call to makeCounter creates its own private count variable. nextId and other do not share a counter, so nextId kept counting from 100 while other started from 0.
+
+D4 appeared last because setTimeout hands the function to the browser to run later, and JavaScript continues with the next line (D5) without waiting.
+
+## Hoisting
+
+Error: Uncaught ReferenceError: Cannot access 'isPass' before initialization
+
+A function declaration like percent is hoisted, so it can be called before it is written. An arrow function stored in a const like isPass does not exist until its line runs, so calling it earlier gives an error.
+
+## this
+
+read should be written as a short method, read() { return this.label; }, because an arrow function has no this of its own. Inside an arrow function this does not point to the object, so this.label is undefined.
 
 ## Objects and JSON (Task 2)
 1. G2 and G3 look similar. Why did only G3 change the original object?
@@ -19,7 +33,7 @@ becaue an arroe function does not have its own 'this' context, so it cannot acce
 ?? is better than || when you want to check for null or undefined values specifically, rather than falsy values in general. The || operator will return the right-hand side if the left-hand side is any falsy value (like 0, "", false, null, undefined), while ?? will only return the right-hand side if the left-hand side is null or undefined.
 
 4. Which error name did JSON.parse produce for single-quoted text?
-the error name produced by JSON.parse for single-quoted text is "SyntaxError: Unexpected token ' in JSON at position 0". This is because JSON requires double quotes for strings, and single quotes are not valid in JSON syntax.
+SyntaxError. JSON.parse throws a SyntaxError because JSON requires double quotes for strings, and single quotes are not valid in JSON syntax.
 
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
 localStorage can only store strings, so if you want to store objects or arrays, you need to convert them to a string format. JSON.stringify converts a JavaScript object or array into a JSON string, which can then be stored in localStorage. When you retrieve the data from localStorage, you can use JSON.parse to convert the JSON string back into a JavaScript object or array. This allows you to effectively store and retrieve complex data structures in localStorage.
