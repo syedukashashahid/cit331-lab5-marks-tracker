@@ -19,4 +19,4 @@ HTML5, CSS3 and JavaScript. No frameworks.
  
 Syed Ukasha, Roll No. 0031
 
-## Live site: https://github.com/syedukashashahid/cit331-lab5-marks-tracker
+## Live site:  https://syedukashashahid.github.io/cit331-lab5-marks-tracker/
