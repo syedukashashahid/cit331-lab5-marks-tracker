@@ -89,7 +89,7 @@ show("Q4 unique courses", courses);
 // ---------- Challenges ----------
 // R1. Total marks obtained in all Lab records.
 const labRecords = sampleData.filter(r => r.type === "Lab");
-const totalLabMarks = labRecords.reduce((sum, r) => sum + r.marks, 0);
+const totalLabMarks = labRecords.reduce((sum, r) => sum + r.obtained, 0);
 show("R1 lab marks", totalLabMarks);
 
 // R2. Labels of Midterm records with 60% or more, highest percentage first.
