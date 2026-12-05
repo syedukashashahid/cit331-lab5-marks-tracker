@@ -1,5 +1,3 @@
-console.log(percent(1, 2));   // a declaration can be called before it is written
-console.log(isPass(60));      // an arrow function stored in a const cannot
 
 // playground.js: practice functions and objects.
 // show() prints a result on the page and in the Console.
